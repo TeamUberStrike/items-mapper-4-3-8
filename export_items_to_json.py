@@ -1,8 +1,8 @@
-"""Export the Items table from the Cmune MSSQL database to one JSON file.
+"""Export a MSSQL table to one JSON file.
 
-Connection settings are read from a .env file in this directory (see
-.env.example). Rows are written as a JSON array, one object per row, with
-all columns of dbo.Items.
+All connection and export settings are read from a .env file in this
+directory (see .env.example); nothing is hardcoded here. Rows are written as
+a JSON array, one object per row, with all columns of the table.
 
 Usage:
     python export_items_to_json.py
@@ -19,6 +19,15 @@ import pyodbc
 
 DEFAULT_ENV_FILE = Path(__file__).with_name(".env")
 DEFAULT_OUTPUT_FILE = "output/items.json"
+
+REQUIRED_ENV_VARS = (
+    "DB_SERVER",
+    "DB_DATABASE",
+    "DB_USER",
+    "DB_PASSWORD",
+    "DB_SCHEMA",
+    "DB_TABLE",
+)
 
 IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_$#]*$")
 
@@ -67,22 +76,24 @@ def default_driver():
 
 def get_config():
     """Build the connection and export settings from environment variables."""
-    config = {
+    missing = [name for name in REQUIRED_ENV_VARS if not os.getenv(name)]
+    if missing:
+        raise SystemExit(
+            "Missing required environment variables: "
+            + ", ".join(missing)
+            + ". Copy .env.example to .env and fill in the values."
+        )
+
+    return {
         "driver": os.getenv("DB_DRIVER") or default_driver(),
-        "server": os.getenv("DB_SERVER", "212.227.179.127"),
-        "database": os.getenv("DB_DATABASE", "Cmune"),
-        "username": os.getenv("DB_USER", "sa"),
-        "password": os.getenv("DB_PASSWORD", ""),
-        "schema": os.getenv("DB_SCHEMA", "dbo"),
-        "table": os.getenv("DB_TABLE", "Items"),
+        "server": os.getenv("DB_SERVER"),
+        "database": os.getenv("DB_DATABASE"),
+        "username": os.getenv("DB_USER"),
+        "password": os.getenv("DB_PASSWORD"),
+        "schema": os.getenv("DB_SCHEMA"),
+        "table": os.getenv("DB_TABLE"),
         "output": os.getenv("OUTPUT_JSON", DEFAULT_OUTPUT_FILE),
     }
-    if not config["password"]:
-        raise SystemExit(
-            "DB_PASSWORD is not set. Copy .env.example to .env and fill in the "
-            "database password."
-        )
-    return config
 
 
 def quote_identifier(name):
