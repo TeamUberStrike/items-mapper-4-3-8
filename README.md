@@ -35,6 +35,14 @@ poetry init
 poetry run python main.py
 ```
 
+# Export Items table to one JSON file
+- copy `.env.example` to `.env` and fill in the connection values (the ODBC driver is auto-detected when `DB_DRIVER` is unset)
+- export the table:
+```
+poetry run python export_items_to_json.py
+```
+The result is written to `output/items.json` by default, or to `OUTPUT_JSON` if set.
+
 # Procudure
 This is the last part of setting up the database.
 First part is in uber-server DataAccess.Setup which creates the databases.
