@@ -35,6 +35,14 @@ poetry init
 poetry run python main.py
 ```
 
+# Export Items table to one JSON file
+- copy `.env.example` to `.env` and set `DB_PASSWORD` (and `DB_SERVER` if needed)
+- export the `dbo.Items` table:
+```
+poetry run python export_items_to_json.py
+```
+The result is written to `output/items.json` (override with `OUTPUT_JSON`).
+
 # Procudure
 This is the last part of setting up the database.
 First part is in uber-server DataAccess.Setup which creates the databases.
