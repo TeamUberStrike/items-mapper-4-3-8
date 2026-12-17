@@ -35,13 +35,19 @@ poetry init
 poetry run python main.py
 ```
 
-# Export Items table to one JSON file
+# Export Items and item config tables to JSON files
 - copy `.env.example` to `.env` and fill in the connection values (the ODBC driver is auto-detected when `DB_DRIVER` is unset)
-- export the table:
+- export both the Items table (`OUTPUT_JSON`, default `output/database_exported_items.json`) and the item config tables from `DB_CONFIG_DATABASE` (`OUTPUT_CONFIG_JSON`, default `output/database_exported_item_configs.json`, one JSON object keyed by table name):
 ```
 poetry run python export_items_to_json.py
 ```
-The result is written to `output/items.json` by default, or to `OUTPUT_JSON` if set.
+- choose what to export with `--target`:
+```
+poetry run python export_items_to_json.py --target items
+poetry run python export_items_to_json.py --target configs
+poetry run python export_items_to_json.py --target all
+```
+The config export covers `ItemGearConfig`, `ItemFunctionalConfig`, `ItemQuickUseConfig`, `ItemSpecialConfig`, `ItemWeaponConfig` and `ItemWeaponModConfig` (override with `DB_CONFIG_TABLES`).
 
 # Procudure
 This is the last part of setting up the database.
