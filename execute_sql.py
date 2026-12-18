@@ -1,15 +1,28 @@
+import sys
+from pathlib import Path
+
 import pyodbc
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from export_items_to_json import (  # noqa: E402
+    DEFAULT_ENV_FILE,
+    build_connection_string,
+    get_config,
+    load_env_file,
+)
+
+
+def _connect(database):
+    load_env_file(DEFAULT_ENV_FILE)
+    config = get_config()
+    return pyodbc.connect(build_connection_string(config, database), timeout=15)
+
 
 def add_item_to_database(table_name, database, values, use_identity_insert=False, update_if_exists=False):
 
     # 1️⃣ Connect to SQL Server
-    conn = pyodbc.connect(
-        "DRIVER={ODBC Driver 17 for SQL Server};"
-        "SERVER=192.168.1.195;"
-        f"DATABASE={database};"
-        "UID=sa;"
-        "PWD=YourStrong@Password123;"
-    )
+    conn = _connect(database)
 
     cursor = conn.cursor()
 
