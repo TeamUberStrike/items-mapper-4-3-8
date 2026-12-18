@@ -57,6 +57,87 @@ poetry run python import_items_to_database.py output/database_exported_item_conf
 poetry run python import_items_to_database.py --input output/database_exported_items.json --dry-run
 ```
 
+# 4.3.8 -> 4.8.6 item ID mapping
+`create_item_id_mapping.py` writes `output/4_3_to_4_7_item_ids.json`, a dict
+keyed by every 4.3.8 item ID (365 client IDs + 14 server-only IDs). Values are
+the 4.8.6 item ID, or `null` when the item does not exist in 4.8.6.
+
+```
+python3 create_item_id_mapping.py
+```
+
+Current result: 379 IDs, 314 mapped to a 4.8.6 item ID, 65 missing (`null`).
+
+## Missing 4.8.6 item IDs
+
+| ID | Name | Type | Prefab |
+|---|---|---|---|
+| 1001 | Handgun | Weapon | HandGun |
+| 1021 | Vandalizer | Weapon | Vandalizer |
+| 1022 | Mad Splatter | Weapon | MadSplatter |
+| 1024 | Enamelator | Weapon | Enamelator |
+| 1053 | Black Hair |  |  |
+| 1054 | Blue Hair |  |  |
+| 1055 | Red Hair |  |  |
+| 1085 | Default Goggles |  |  |
+| 1094 | Privateer License | Functional |  |
+| 1108 | Cap'n Bradford's Hat | Gear | PirateHead1 |
+| 1114 | Red Pirate Bandanna | Gear | PirateHead2 |
+| 1139 | Mask of Terror | Gear | HockeyMask |
+| 1165 | Chibi Boy | Gear | BoyHead |
+| 1166 | Chibi Girl | Gear | GirlHead |
+| 1218 | T500 Blue Boots | Gear | Tron_Boots_Blue |
+| 1219 | T500 Red Boots | Gear | Tron_Boots_Red |
+| 1220 | T500 Yellow Boots | Gear | Tron_Boots_Yellow |
+| 1221 | T500 Blue Gloves | Gear | Tron_Gloves_Blue |
+| 1222 | T500 Red Gloves | Gear | Tron_Gloves_Red |
+| 1223 | T500 Yellow Gloves | Gear | Tron_Gloves_Yellow |
+| 1224 | T500 Blue Mask | Gear | Tron_Head_Blue |
+| 1225 | T500 Red Mask | Gear | Tron_Head_Red |
+| 1226 | T500 Yellow Mask | Gear | Tron_Head_Yellow |
+| 1227 | T500 Blue Legs | Gear | Tron_Lowerbody_Blue |
+| 1228 | T500 Red Legs | Gear | Tron_Lowerbody_Red |
+| 1229 | T500 Yellow Legs | Gear | Tron_Lowerbody_Yellow |
+| 1230 | T500 Blue Armor | Gear | Tron_Upperbody_Blue |
+| 1231 | T500 Red Armor | Gear | Tron_Upperbody_Red |
+| 1232 | T500 Yellow Armor | Gear | Tron_Upperbody_Yellow |
+| 1248 | Spring Grenades: 1 |  |  |
+| 1249 | Spring Grenades: 8 |  |  |
+| 1265 | App License | Functional |  |
+| 1331 | Vanquisher Kongregate Edition | Weapon | Vanquisher_Kongregate |
+| 1332 | Kongregate Power Armor | Gear | KongregateUpperbody |
+| 1333 | Kongregate Power Greaves | Gear | KongregateLowerbody |
+| 1334 | Kongregate Cowl | Gear | KongregateHead |
+| 1335 | Kongregate Gloves | Gear | KongregateGloves |
+| 1336 | Kongregate Spurs | Gear | KongregateBoots |
+| 1338 | Kongregate Jacket Advanced | Gear | KongregateJacketAdvanced |
+| 1345 | INSTANT HEAL |  |  |
+| 1346 | HEAL OVER TIME |  |  |
+| 1347 | HEAL AFTER FOCUS |  |  |
+| 1349 | Cannon Ammo Buff |  |  |
+| 1350 | Armor Buff |  |  |
+| 1351 | Default Grenade |  |  |
+| 1428 | Spurs of Helios | Gear | Halo_Boots |
+| 1432 | Torch of Helios | Gear | Halo_Gloves |
+| 1442 | Torch of Ophion Camo | Gear | CamoHalo_M_Gloves |
+| 1443 | Spurs of Ophion Camo | Gear | CamoHalo_M_Boots |
+| 1448 | Spurs of Helios Camo | Gear | CamoHalo_L_Boots |
+| 1449 | Torch of Helios Camo | Gear | CamoHalo_L_Gloves |
+| 1458 | Torch of Helios Veteran | Gear | Veteran_Halo_L_Gloves |
+| 1459 | Spurs of Helios Veteran | Gear | Veteran_Halo_L_Boots |
+| 1460 | Crown of Helios Veteran | Gear | Veteran_Halo_L_Head |
+| 1461 | Guard of Helios Veteran | Gear | Veteran_Halo_L_UB |
+| 1462 | Axis of Helios Veteran | Gear | Veteran_Halo_L_LB |
+| 1463 | Torch of Ophion Veteran | Gear | Veteran_Halo_M_Gloves |
+| 1464 | Spurs of Ophion Veteran | Gear | Veteran_Halo_M_Boots |
+| 1490 | Spurs of Asteria Veteran | Gear | Halo_Heavy_Boots_Veteran |
+| 1491 | Torch of Asteria Veteran | Gear | Halo_Heavy_Gloves_Veteran |
+| 1493 | Axis of Asteria Veteran | Gear | Halo_Heavy_LB_Veteran |
+| 1494 | Guard of Asteria Veteran | Gear | Halo_Heavy_UB_Veteran |
+| 1498 | Spurs of Asteria Camo | Gear | Halo_Heavy_Boots_Camo |
+| 1499 | Torch of Asteria Camo | Gear | Halo_Heavy_Gloves_Camo |
+| 1503 | Spurs of Asteria | Gear | Halo_Heavy_Boots |
+
 # Procudure
 This is the last part of setting up the database.
 First part is in uber-server DataAccess.Setup which creates the databases.
