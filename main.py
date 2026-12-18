@@ -501,6 +501,20 @@ def add_or_update_items_in_cmune_database(config_list, use_identity_insert=False
     for config in config_list:
         execute_sql.add_item_to_database("dbo.Items", "Cmune", config, use_identity_insert, update_if_exists=True)
 
+def get_cmune_application_items_for_4_3_9(items_list):
+    config_list = []
+    for item in items_list:
+        config = {}
+        config["ItemId"] = int(item["ID"])
+        config["ApplicationId"] = 1
+        config_list.append(config)
+
+    sorted_items = sorted(config_list, key=lambda x: x["ItemId"])
+
+    print(f"Wrote {len(sorted_items)} item to application mappings for the 4.3.9 shop")
+
+    return sorted_items
+
 def run_shop_4_3_9():
     data_4_3_9 = get_4_8_6_data(file_4_3_9_json)
 
@@ -509,6 +523,8 @@ def run_shop_4_3_9():
     add_items_to_configs_database(total_config)
     cmune_database_list = create_cmune_sql_config_list(items_list_4_3_9)
     add_or_update_items_in_cmune_database(cmune_database_list, use_identity_insert=True)
+    cmune_application_items = get_cmune_application_items_for_4_3_9(items_list_4_3_9)
+    add_items_to_cmune_application_items_database(cmune_application_items)
 
 
 def run_normal():
