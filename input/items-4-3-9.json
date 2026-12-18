@@ -15495,7 +15495,7 @@
       "ItemType": 1,
       "DamageKnockback": 0,
       "DamagePerProjectile": 15,
-      "AccuracySpread": 90,
+      "AccuracySpread": 125,
       "RecoilKickback": 18,
       "StartAmmo": 20,
       "MaxAmmo": 30,
