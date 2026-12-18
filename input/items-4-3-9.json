@@ -14356,7 +14356,7 @@
       "ID": 1136,
       "Name": "Mythic Edge",
       "Description": "Tier 4 Sword",
-      "LevelLock": 65,
+      "LevelLock": 0,
       "IsConsumable": false,
       "Prices": [
         {
@@ -16061,7 +16061,7 @@
       "ID": 1312,
       "Name": "Mythic Edge Dragon",
       "Description": "Tier 4 Sword",
-      "LevelLock": 65,
+      "LevelLock": 0,
       "IsConsumable": false,
       "Prices": [
         {
