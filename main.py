@@ -182,6 +182,7 @@ def create_sql_config_list_from_missed_item_ids(total_missed_item_ids, data_4_3_
     return sql_config_list
 
 
+
 def create_cmune_sql_config_list(items):
     sql_config_list = []
     for item in items:
@@ -283,8 +284,6 @@ def get_mapped_item_configs(total_mapped_item_ids, items_list_4_8_6):
         else:
             raise ValueError(f"Item ID {item_id_4_8_6} has unsupported ItemType {item['ItemType']}")
 
-
-
     total_config_dict["gear"] = gear_item_configs
     total_config_dict["weapon"] = weapon_gear_configs
     total_config_dict["quick_use"] = quick_use_configs
@@ -296,7 +295,6 @@ def get_mapped_item_configs(total_mapped_item_ids, items_list_4_8_6):
     print(f"Wrote {total_configs} mapped item configs to {sql_mapped_item_configs_json}")
 
     return total_config_dict
-
 
 def get_item_configs(items_list):
     total_config_dict = {}
