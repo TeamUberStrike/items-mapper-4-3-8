@@ -49,6 +49,14 @@ poetry run python export_items_to_json.py --target all
 ```
 The config export covers `ItemGearConfig`, `ItemFunctionalConfig`, `ItemQuickUseConfig`, `ItemSpecialConfig`, `ItemWeaponConfig` and `ItemWeaponModConfig` (override with `DB_CONFIG_TABLES`).
 
+# Import JSON back into the database
+Uses `.env` connection settings. Input path is required and the JSON variant is detected automatically.
+```
+poetry run python import_items_to_database.py output/database_exported_items.json
+poetry run python import_items_to_database.py output/database_exported_item_configs.json
+poetry run python import_items_to_database.py --input output/database_exported_items.json --dry-run
+```
+
 # Procudure
 This is the last part of setting up the database.
 First part is in uber-server DataAccess.Setup which creates the databases.
