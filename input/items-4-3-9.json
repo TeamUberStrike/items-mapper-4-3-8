@@ -12288,8 +12288,6 @@
           "Price": 0,
           "Currency": 2,
           "Discount": 0,
-
-
           "Amount": -1,
           "PackType": 0,
           "Duration": 5,
@@ -14444,7 +14442,7 @@
           "IsConsumable": false
         }
       ],
-      "IsForSale": false,
+      "IsForSale": true,
       "ShopHighlightType": 0,
       "CustomProperties": {}
     },
@@ -14829,7 +14827,7 @@
           "IsConsumable": false
         }
       ],
-      "IsForSale": false,
+      "IsForSale": true,
       "ShopHighlightType": 0,
       "CustomProperties": {}
     },
@@ -15599,7 +15597,7 @@
           "IsConsumable": false
         }
       ],
-      "IsForSale": false,
+      "IsForSale": true,
       "ShopHighlightType": 0,
       "CustomProperties": {}
     },
@@ -16369,7 +16367,7 @@
           "IsConsumable": false
         }
       ],
-      "IsForSale": false,
+      "IsForSale": true,
       "ShopHighlightType": 0,
       "CustomProperties": {}
     },
