@@ -5749,7 +5749,7 @@
             "DamageKnockback": 550,
             "DamagePerProjectile": 40,
             "RateOfFire": 1500,
-            "AccuracySpread": 0,
+            "AccuracySpread": 100,
             "RecoilKickback": 15,
             "StartAmmo": 20,
             "MaxAmmo": 30,
@@ -5757,7 +5757,7 @@
             "MissileForceImpulse": 0,
             "MissileBounciness": 1,
             "SplashRadius": 550,
-            "ProjectilesPerShot": 1,
+            "ProjectilesPerShot": 3,
             "ProjectileSpeed": 35,
             "RecoilMovement": 11
         },
