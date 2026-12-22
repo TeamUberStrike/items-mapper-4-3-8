@@ -118,7 +118,7 @@ python3 create_item_id_mapping.py --client-path ../uber-client-4-3-8/UberStrike.
 The client must have the items of its branch `feat/items-4-3-10-1` checked out;
 otherwise their IDs are missing from the mapping.
 
-Current result: 516 IDs, 451 mapped to a 4.8.6 item ID, 65 missing (`null`).
+Current result: 516 IDs, 450 mapped to a 4.8.6 item ID, 66 missing (`null`).
 
 ## Missing 4.8.6 item IDs
 
@@ -138,6 +138,7 @@ Current result: 516 IDs, 451 mapped to a 4.8.6 item ID, 65 missing (`null`).
 | 1139 | Mask of Terror | Gear | HockeyMask |
 | 1165 | Chibi Boy | Gear | BoyHead |
 | 1166 | Chibi Girl | Gear | GirlHead |
+| 1184 | UberSanta Claw | Weapon | SantaScythe |
 | 1218 | T500 Blue Boots | Gear | Tron_Boots_Blue |
 | 1219 | T500 Red Boots | Gear | Tron_Boots_Red |
 | 1220 | T500 Yellow Boots | Gear | Tron_Boots_Yellow |

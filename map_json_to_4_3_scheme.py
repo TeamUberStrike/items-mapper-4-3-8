@@ -354,10 +354,14 @@ def select_items(items, item_ids, from_4_8_6):
 
     missing = sorted(set(item_ids) - source_items.keys())
     if missing:
-        raise ValueError(
-            "These 4.3 item ids are not in the input file: "
-            + ", ".join(map(str, missing))
-        )
+        ids = ", ".join(map(str, missing))
+        if from_4_8_6:
+            raise ValueError(
+                "These 4.3 item ids have no 4.8.6 item in "
+                f"{ID_MAPPING_JSON.relative_to(BASE_DIR)}: {ids}\n"
+                "Run create_item_id_mapping.py if they are new."
+            )
+        raise ValueError(f"These item ids are not in the input file: {ids}")
     return [source_items[item_id] for item_id in sorted(set(item_ids))]
 
 
