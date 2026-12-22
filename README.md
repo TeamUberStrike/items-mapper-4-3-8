@@ -57,16 +57,65 @@ poetry run python import_items_to_database.py output/database_exported_item_conf
 poetry run python import_items_to_database.py --input output/database_exported_items.json --dry-run
 ```
 
+# Generate the 4.3 scheme JSON files
+`map_json_to_4_3_scheme.py` converts an items JSON into `Items` table rows and
+item config table rows, in the format `import_items_to_database.py` reads. The
+input file is required.
+
+Convert the whole 4.3.9 file. Writes `output/4_3_scheme_items.json` and
+`output/4_3_scheme_item_configs.json`:
+
+```
+python3 map_json_to_4_3_scheme.py input/items-4-3-9.json
+```
+
+Generate only selected items from the 4.8.6 file. Writes
+`output/4_3_scheme_items_from_4_8_6.json` and
+`output/4_3_scheme_item_configs_from_4_8_6.json`:
+
+```
+python3 map_json_to_4_3_scheme.py input/items-4-8-6.json --ids 1039 3005
+python3 map_json_to_4_3_scheme.py input/items-4-8-6.json --ids-file input/items-4-3-10-1-ids.json
+```
+
+- The IDs are 4.3 item IDs; `--ids-file` is a JSON list of them. Items that have
+  another ID in 4.8.6 are looked up in `input/4_3_to_4_7_item_ids.json` (see
+  below).
+- IDs that are already in `input/4_3_scheme_items_free_shop.json` or that are not
+  in the 4.8.6 file are refused, and nothing is written.
+- Names, descriptions and stats come from 4.8.6. Prices do not: every item gets
+  the default price.
+- `--update-schemes-to-input` also adds the rows to
+  `input/4_3_scheme_items.json`, `input/4_3_scheme_items_free_shop.json` and
+  `input/4_3_scheme_item_configs.json`.
+- `--reference-configs` (optional) is a file with the existing config rows. The
+  script only reads it to see which row numbers (primary keys) are taken, so that
+  new rows do not overwrite existing ones on import. Default:
+  `input/4_3_scheme_item_configs.json`. Only set it if the database has newer
+  rows than that file.
+
 # 4.3.8 -> 4.8.6 item ID mapping
 `create_item_id_mapping.py` writes `output/4_3_to_4_7_item_ids.json`, a dict
-keyed by every 4.3.8 item ID (365 client IDs + 14 server-only IDs). Values are
+keyed by every 4.3.8 item ID (502 client IDs + 14 server-only IDs). Values are
 the 4.8.6 item ID, or `null` when the item does not exist in 4.8.6.
 
 ```
 python3 create_item_id_mapping.py
 ```
 
-Current result: 379 IDs, 314 mapped to a 4.8.6 item ID, 65 missing (`null`).
+Without arguments the client IDs come from the cached
+`output/4_3_8_client_item_ids.json`, which can be older than the client. To read
+them from the client and update the mapping that
+`map_json_to_4_3_scheme.py` uses:
+
+```
+python3 create_item_id_mapping.py --client-path ../uber-client-4-3-8/UberStrike.Unity/Assets/Artwork --output input/4_3_to_4_7_item_ids.json
+```
+
+The client must have the items of its branch `feat/items-4-3-10-1` checked out;
+otherwise their IDs are missing from the mapping.
+
+Current result: 516 IDs, 451 mapped to a 4.8.6 item ID, 65 missing (`null`).
 
 ## Missing 4.8.6 item IDs
 
