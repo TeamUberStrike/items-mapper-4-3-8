@@ -56,6 +56,9 @@ poetry run python import_items_to_database.py output/database_exported_items.jso
 poetry run python import_items_to_database.py output/database_exported_item_configs.json
 poetry run python import_items_to_database.py --input output/database_exported_items.json --dry-run
 ```
+Importing an items file also links every item to the UberStrike application in `ItemToApplication`. Without that link the server leaves the item out of the shop. Running the import again changes nothing: existing rows are updated to the same values and existing links are kept.
+
+Item IDs must be 1000 or higher, the server leaves lower IDs out of the shop.
 
 # Generate the 4.3 scheme JSON files
 `map_json_to_4_3_scheme.py` converts an items JSON into `Items` table rows and
