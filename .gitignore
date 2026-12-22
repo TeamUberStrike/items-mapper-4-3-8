@@ -1,5 +1,4 @@
 output/
-.env
-.env.example
+.env*
 __pycache__/
 
