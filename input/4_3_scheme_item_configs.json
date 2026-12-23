@@ -5652,7 +5652,7 @@
             "ItemId": 3090,
             "LevelRequired": 0,
             "DamageKnockback": 0,
-            "DamagePerProjectile": -5,
+            "DamagePerProjectile": 0,
             "RateOfFire": 1000,
             "AccuracySpread": 0,
             "RecoilKickback": 0,
