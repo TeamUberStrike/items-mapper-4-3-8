@@ -5,7 +5,9 @@ contents:
 
 * ``items`` - a JSON array of row objects, as produced for
   ``output/database_exported_items.json``. Rows are written to
-  ``DB_DATABASE`` / ``DB_SCHEMA`` / ``DB_TABLE``.
+  ``DB_DATABASE`` / ``DB_SCHEMA`` / ``DB_TABLE``. Every item is also linked to
+  the UberStrike application in ``ItemToApplication``; the server leaves items
+  without that link out of the shop. Existing links are kept.
 * ``configs`` - a JSON object keyed by config table name, where each value is
   a JSON array of row objects, as produced for
   ``output/database_exported_item_configs.json``. Each table is written to
@@ -49,6 +51,10 @@ except ImportError:  # pragma: no cover - allows running from another directory
         load_env_file,
         quote_identifier,
     )
+
+ITEM_TO_APPLICATION_TABLE = "ItemToApplication"
+UBERSTRIKE_APPLICATION_ID = 1
+
 
 def load_json(input_file):
     input_path = Path(input_file)
@@ -289,6 +295,32 @@ def import_table(cursor, schema, table, rows, input_file=None, dry_run=False):
     return qualified_table, updated, inserted
 
 
+def link_items_to_application(cursor, schema, rows, dry_run=False):
+    """Link the items to the UberStrike application where the link is missing."""
+    qualified_table = (
+        f"{quote_identifier(schema)}."
+        f"{quote_identifier(ITEM_TO_APPLICATION_TABLE)}"
+    )
+    cursor.execute(
+        f"SELECT [ItemId] FROM {qualified_table} WHERE [ApplicationId] = ?",
+        (UBERSTRIKE_APPLICATION_ID,),
+    )
+    linked_item_ids = {row[0] for row in cursor.fetchall()}
+    missing_item_ids = [
+        row["ItemId"] for row in rows if row["ItemId"] not in linked_item_ids
+    ]
+
+    if not dry_run:
+        for item_id in missing_item_ids:
+            cursor.execute(
+                f"INSERT INTO {qualified_table} ([ItemId], [ApplicationId]) "
+                "VALUES (?, ?)",
+                (item_id, UBERSTRIKE_APPLICATION_ID),
+            )
+
+    return qualified_table, len(missing_item_ids)
+
+
 def import_items(config, rows, input_file=None, dry_run=False):
     connection = pyodbc.connect(build_connection_string(config), timeout=15)
     try:
@@ -302,6 +334,9 @@ def import_items(config, rows, input_file=None, dry_run=False):
                 input_file=input_file,
                 dry_run=dry_run,
             )
+            links = link_items_to_application(
+                cursor, config["schema"], rows, dry_run=dry_run
+            )
             if not dry_run:
                 connection.commit()
             else:
@@ -312,7 +347,7 @@ def import_items(config, rows, input_file=None, dry_run=False):
         cursor.close()
     finally:
         connection.close()
-    return result
+    return result + links
 
 
 def validate_config_tables(config, tables, input_file):
@@ -362,7 +397,7 @@ def import_configs(config, tables, input_file=None, dry_run=False):
 
 def import_loaded_file(config, input_file, json_format, payload, dry_run=False):
     if json_format == "items":
-        qualified_table, updated, inserted = import_items(
+        qualified_table, updated, inserted, link_table, linked = import_items(
             config, payload, input_file=input_file, dry_run=dry_run
         )
         row_count = len(payload)
@@ -372,11 +407,13 @@ def import_loaded_file(config, input_file, json_format, payload, dry_run=False):
                 f"would update {updated} row(s), insert {inserted} row(s) "
                 f"({row_count} total)."
             )
+            print(f"  {link_table}: would insert {linked} missing link(s).")
         else:
             print(
                 f"Imported {input_file} [items] -> {qualified_table}: "
                 f"{updated} updated, {inserted} inserted ({row_count} total)."
             )
+            print(f"  {link_table}: {linked} missing link(s) inserted.")
         return
 
     results = import_configs(
