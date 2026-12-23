@@ -65,35 +65,35 @@ Item IDs must be 1000 or higher, the server leaves lower IDs out of the shop.
 item config table rows, in the format `import_items_to_database.py` reads. The
 input file is required.
 
-Convert the whole 4.3.9 file. Writes `output/4_3_scheme_items.json` and
-`output/4_3_scheme_item_configs.json`:
-
 ```
 python3 map_json_to_4_3_scheme.py input/items-4-3-9.json
-```
-
-Generate only selected items from the 4.8.6 file. Writes
-`output/4_3_scheme_items_from_4_8_6.json` and
-`output/4_3_scheme_item_configs_from_4_8_6.json`:
-
-```
+python3 map_json_to_4_3_scheme.py input/items-4-3-9.json --ids-file ids.json
+python3 map_json_to_4_3_scheme.py input/items-4-8-6.json
 python3 map_json_to_4_3_scheme.py input/items-4-8-6.json --ids 1039 3005
-python3 map_json_to_4_3_scheme.py input/items-4-8-6.json --ids-file input/items-4-3-10-1-ids.json
+python3 map_json_to_4_3_scheme.py input/items-4-8-6.json --ids-file input/items-4-3-10-1-ids.json --update-schemes-to-input
 ```
 
-- The IDs are 4.3 item IDs; `--ids-file` is a JSON list of them. Items that have
-  another ID in 4.8.6 are looked up in `input/4_3_to_4_7_item_ids.json` (see
-  below).
-- IDs that are already in `input/4_3_scheme_items_free_shop.json` or that are not
-  in the 4.8.6 file are refused, and nothing is written.
-- Names, descriptions and stats come from 4.8.6. Prices do not: every item gets
-  the default price.
-- `--update-schemes-to-input` also adds the rows to
+- Without IDs every item of the input file is used. `--ids` and `--ids-file` (a
+  JSON list) select items by their 4.3 item ID.
+- Always writes to `output/`: `4_3_scheme_items.json` and
+  `4_3_scheme_item_configs.json`, for the 4.8.6 file
+  `4_3_scheme_items_from_4_8_6.json` and
+  `4_3_scheme_item_configs_from_4_8_6.json`.
+- `--update-schemes-to-input` also writes the items to
   `input/4_3_scheme_items.json`, `input/4_3_scheme_items_free_shop.json` and
-  `input/4_3_scheme_item_configs.json`.
+  `input/4_3_scheme_item_configs.json`. **Items that are already there are
+  overwritten**, including manual changes to names, prices and stats. Other items
+  are not touched.
+- `--target items` writes only the items, `--target configs` only the item
+  configs. Default: `all`.
+- Items that have another ID in 4.8.6 are looked up in
+  `input/4_3_to_4_7_item_ids.json` (see below). Items that are not in it are left
+  out.
+- Prices are not taken from the input: every item gets the default price.
 - `--reference-configs` (optional) is a file with the existing config rows. The
   script only reads it to see which row numbers (primary keys) are taken, so that
-  new rows do not overwrite existing ones on import. Default:
+  new rows do not overwrite existing ones on import. Default
+  for 4.8.6 and with `--update-schemes-to-input`:
   `input/4_3_scheme_item_configs.json`. Only set it if the database has newer
   rows than that file.
 
@@ -118,7 +118,7 @@ python3 create_item_id_mapping.py --client-path ../uber-client-4-3-8/UberStrike.
 The client must have the items of its branch `feat/items-4-3-10-1` checked out;
 otherwise their IDs are missing from the mapping.
 
-Current result: 516 IDs, 451 mapped to a 4.8.6 item ID, 65 missing (`null`).
+Current result: 516 IDs, 450 mapped to a 4.8.6 item ID, 66 missing (`null`).
 
 ## Missing 4.8.6 item IDs
 
@@ -138,6 +138,7 @@ Current result: 516 IDs, 451 mapped to a 4.8.6 item ID, 65 missing (`null`).
 | 1139 | Mask of Terror | Gear | HockeyMask |
 | 1165 | Chibi Boy | Gear | BoyHead |
 | 1166 | Chibi Girl | Gear | GirlHead |
+| 1184 | UberSanta Claw | Weapon | SantaScythe |
 | 1218 | T500 Blue Boots | Gear | Tron_Boots_Blue |
 | 1219 | T500 Red Boots | Gear | Tron_Boots_Red |
 | 1220 | T500 Yellow Boots | Gear | Tron_Boots_Yellow |
