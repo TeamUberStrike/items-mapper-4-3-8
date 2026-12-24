@@ -5788,7 +5788,7 @@
             "DamagePerProjectile": 75,
             "RateOfFire": 800,
             "AccuracySpread": 0,
-            "RecoilKickback": 0,
+            "RecoilKickback": 12,
             "StartAmmo": 35,
             "MaxAmmo": 35,
             "MissileTimeToDetonate": 50000,
@@ -5797,7 +5797,7 @@
             "SplashRadius": 350,
             "ProjectilesPerShot": 1,
             "ProjectileSpeed": 45,
-            "RecoilMovement": 0
+            "RecoilMovement": 32
         },
         {
             "ItemWeaponConfigId": 150,
