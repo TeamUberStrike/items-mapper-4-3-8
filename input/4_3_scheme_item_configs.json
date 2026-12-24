@@ -3791,7 +3791,7 @@
             "LevelRequired": 0,
             "DamageKnockback": 0,
             "DamagePerProjectile": 120,
-            "RateOfFire": 1650,
+            "RateOfFire": 2200,
             "AccuracySpread": 0,
             "RecoilKickback": 13,
             "StartAmmo": 30,
