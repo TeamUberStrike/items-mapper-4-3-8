@@ -12518,7 +12518,7 @@
         "CreditsPerDayShop": 1000,
         "PointsPerDayShop": 1000,
         "TypeId": 1,
-        "IsForSale": true,
+        "IsForSale": false,
         "AmountRemainingInShop": -1,
         "IsFeatured": false,
         "PurchaseType": 1,
